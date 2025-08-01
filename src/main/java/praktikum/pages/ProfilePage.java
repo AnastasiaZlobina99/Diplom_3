@@ -1,4 +1,4 @@
-package pages;
+package praktikum.pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -10,9 +10,11 @@ import java.time.Duration;
 
 public class ProfilePage {
     private WebDriver driver;
-    private static By EXIT_BUTTON = By.xpath(".//button[text()='Выход']");
-    private static By CONSTRUCTOR_LINK = By.xpath(".//p[text()='Конструктор']");
-    private static By LOGO_LINK = By.xpath(".//div[starts-with(@class, 'AppHeader_header')]/a[@href='/']");
+    private static final Duration DEFAULT_WAIT_TIMEOUT = Duration.ofSeconds(5);
+
+    private static By exitButton = By.xpath(".//button[text()='Выход']");
+    private static By constructorLink = By.xpath(".//p[text()='Конструктор']");
+    private static By logoLink = By.xpath(".//div[starts-with(@class, 'AppHeader_header')]/a[@href='/']");
 
     public ProfilePage(WebDriver driver) {
         this.driver = driver;
@@ -20,21 +22,21 @@ public class ProfilePage {
 
     @Step("Нажимаем на кнопку Выход")
     public void clickExit() {
-        driver.findElement(EXIT_BUTTON).click();
+        driver.findElement(exitButton).click();
     }
 
     @Step("Нажимаем на логотип")
     public void clickLogo() {
-        driver.findElement(LOGO_LINK).click();
+        driver.findElement(logoLink).click();
     }
 
     @Step("Нажимаем на кнопку Конструктор")
     public void clickConstructor() {
-        driver.findElement(CONSTRUCTOR_LINK).click();
+        driver.findElement(constructorLink).click();
     }
 
     public void waitFormIsLoad() {
-        new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.visibilityOfElementLocated(EXIT_BUTTON));
+        new WebDriverWait(driver, DEFAULT_WAIT_TIMEOUT)
+                .until(ExpectedConditions.visibilityOfElementLocated(exitButton));
     }
 }

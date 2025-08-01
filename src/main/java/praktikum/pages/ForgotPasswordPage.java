@@ -1,4 +1,4 @@
-package pages;
+package praktikum.pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -10,7 +10,8 @@ import java.time.Duration;
 
 public class ForgotPasswordPage {
     private WebDriver driver;
-    private static final By AUTH_LINK = By.xpath(".//a[@href='/login']");
+    private final By authLink = By.xpath(".//a[@href='/login']");
+    private static final Duration DEFAULT_WAIT_TIMEOUT = Duration.ofSeconds(5);
 
     public ForgotPasswordPage(WebDriver driver) {
         this.driver = driver;
@@ -18,13 +19,13 @@ public class ForgotPasswordPage {
 
 
     public void waitFormIsLoad() {
-        new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.visibilityOfElementLocated(AUTH_LINK));
+        new WebDriverWait(driver, DEFAULT_WAIT_TIMEOUT)
+                .until(ExpectedConditions.visibilityOfElementLocated(authLink));
     }
 
     @Step("Клик по кнопке Вход")
     public void clickAuthLink() {
-        driver.findElement(AUTH_LINK).click();
+        driver.findElement(authLink).click();
     }
 
 }

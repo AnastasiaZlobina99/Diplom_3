@@ -1,4 +1,4 @@
-package models;
+package praktikum.models;
 
 public class UserResponse {
     private boolean success;

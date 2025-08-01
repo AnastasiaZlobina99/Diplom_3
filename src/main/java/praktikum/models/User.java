@@ -1,4 +1,4 @@
-package models;
+package praktikum.models;
 
 import org.apache.commons.lang3.RandomStringUtils;
 
@@ -7,6 +7,8 @@ public class User {
     private String email;
     private String password;
     private String name;
+
+    private static final int DEFAULT_LENGTH = 10;
 
     public User(String email, String password, String name) {
         this.email = email;
@@ -28,9 +30,9 @@ public class User {
     }
 
     public static User generateRandomUser() {
-        String email = RandomStringUtils.randomAlphabetic(8).toLowerCase() + "@ya.ru";
-        String password = RandomStringUtils.randomAlphanumeric(10);
-        String name = RandomStringUtils.randomAlphabetic(7);
+        String email = RandomStringUtils.randomAlphabetic(DEFAULT_LENGTH).toLowerCase() + "@yandex.ru";
+        String password = RandomStringUtils.randomAlphanumeric(DEFAULT_LENGTH);
+        String name = RandomStringUtils.randomAlphabetic(DEFAULT_LENGTH);
         return new User(email, password, name);
     }
 }

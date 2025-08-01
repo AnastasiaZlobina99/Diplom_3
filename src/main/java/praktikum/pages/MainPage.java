@@ -1,4 +1,4 @@
-package pages;
+package praktikum.pages;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -10,62 +10,63 @@ import java.time.Duration;
 public class MainPage {
 
     private WebDriver driver;
+    private static final Duration DEFAULT_WAIT_TIMEOUT = Duration.ofSeconds(5);
 
-    private static final By AUTH_BUTTON = By.xpath(".//button[text()='Войти в аккаунт']");
-    private static final By ACCOUNT_LINK = By.xpath(".//a[@href='/account']");
-    private static final By BURGER_CONSTRUCTOR = By.xpath(".//div[starts-with(@class, 'BurgerIngredients')]");
-    private static final By MAKE_ORDER_BUTTON = By.xpath(".//button[text()='Оформить заказ']");
-    public static final By BUNS_BUTTON = By.xpath(".//section[starts-with(@class, 'BurgerIngredients')]//span[text()='Булки']");
-    public static final By SAUCES_BUTTON = By.xpath(".//section[starts-with(@class, 'BurgerIngredients')]//span[text()='Соусы']");
-    public static final By FILLINGS_BUTTON = By.xpath(".//section[starts-with(@class, 'BurgerIngredients')]//span[text()='Начинки']");
-    public static final By SELECTED_CONSTRUCTOR_SECTION = By.xpath(".//div[contains(@class, 'tab_tab_type_current')]");
+    private final By authButton = By.xpath(".//button[text()='Войти в аккаунт']");
+    private final By accountLink = By.xpath(".//a[@href='/account']");
+    private final By burgerConstructor = By.xpath(".//div[starts-with(@class, 'BurgerIngredients')]");
+    private final By makeOrderButton = By.xpath(".//button[text()='Оформить заказ']");
+    private final By bunsButton = By.xpath(".//section[starts-with(@class, 'BurgerIngredients')]//span[text()='Булки']");
+    private final By saucesButton = By.xpath(".//section[starts-with(@class, 'BurgerIngredients')]//span[text()='Соусы']");
+    private final By fillingsButton = By.xpath(".//section[starts-with(@class, 'BurgerIngredients')]//span[text()='Начинки']");
+    private final By selectedConstructorSection = By.xpath(".//div[contains(@class, 'tab_tab_type_current')]");
     public MainPage(WebDriver driver) {
         this.driver = driver;
     }
 
     @Step("Нажимаем на кнопку авторизации")
     public void clickAuth() {
-        driver.findElement(AUTH_BUTTON).click();
+        driver.findElement(authButton).click();
     }
 
     @Step("Нажимаем на кнопку Личный Кабинет")
     public void clickAccount() {
-        driver.findElement(ACCOUNT_LINK).click();
+        driver.findElement(accountLink).click();
     }
 
     public void waitPageIsLoad() {
-        new WebDriverWait(driver, Duration.ofSeconds(3))
-                .until(ExpectedConditions.visibilityOfElementLocated(BURGER_CONSTRUCTOR));
+        new WebDriverWait(driver, DEFAULT_WAIT_TIMEOUT)
+                .until(ExpectedConditions.visibilityOfElementLocated(burgerConstructor));
     }
     @Step("Проверяем отображение Конструктора")
     public boolean isConstructorVisible() {
-        return driver.findElement(BURGER_CONSTRUCTOR).isDisplayed();
+        return driver.findElement(burgerConstructor).isDisplayed();
     }
 
     @Step("Проверяем отображение кнопки Оформить заказ")
     public boolean isOrderButtonVisible() {
-        return driver.findElement(MAKE_ORDER_BUTTON).isDisplayed();
+        return driver.findElement(makeOrderButton).isDisplayed();
     }
 
     @Step("Клик по разделу Булки")
     public void clickBuns() {
-        driver.findElement(BUNS_BUTTON).click();
+        driver.findElement(bunsButton).click();
     }
 
     @Step("Клик по разделу Соусы")
     public void clickSauces() {
-        driver.findElement(SAUCES_BUTTON).click();
+        driver.findElement(saucesButton).click();
     }
 
     @Step("Клик по разделу Начинки")
     public void clickFillings() {
-        driver.findElement(FILLINGS_BUTTON).click();
+        driver.findElement(fillingsButton).click();
     }
 
     @Step("Проверка выбранного раздела")
     public boolean isSectionSelected(String section) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
-        return wait.until(ExpectedConditions.textToBePresentInElementLocated(SELECTED_CONSTRUCTOR_SECTION, section));
+        WebDriverWait wait = new WebDriverWait(driver, DEFAULT_WAIT_TIMEOUT);
+        return wait.until(ExpectedConditions.textToBePresentInElementLocated(selectedConstructorSection, section));
 
     };
 
